@@ -1,0 +1,331 @@
+.app-shell {
+	position: relative;
+	min-height: 100vh;
+	padding: 40px;
+	color: #f4efe7;
+	background:
+		radial-gradient(circle at top left, rgba(237, 180, 130, 0.18), transparent 28%),
+		radial-gradient(circle at top right, rgba(124, 82, 49, 0.18), transparent 26%),
+		linear-gradient(180deg, #111111 0%, #18130f 52%, #0e0d0c 100%);
+}
+
+.app-shell::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+	background-size: 44px 44px;
+	mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent 90%);
+	pointer-events: none;
+}
+
+.hero,
+.controls,
+.quotes-grid {
+	position: relative;
+	z-index: 1;
+}
+
+.hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.9fr);
+	gap: 28px;
+	align-items: stretch;
+}
+
+.hero-copy,
+.feature-panel,
+.controls,
+.quote-card,
+.featured-quote,
+.skeleton-card,
+.empty-state {
+	border: 1px solid rgba(244, 239, 231, 0.11);
+	background: rgba(255, 255, 255, 0.04);
+	box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+	backdrop-filter: blur(14px);
+}
+
+.hero-copy {
+	padding: 40px;
+	border-radius: 32px;
+}
+
+.eyebrow {
+	margin: 0 0 14px;
+	font-size: 0.8rem;
+	letter-spacing: 0.28em;
+	text-transform: uppercase;
+	color: #dfb38c;
+}
+
+.hero h1 {
+	margin: 0;
+	max-width: 11ch;
+	font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+	font-size: clamp(3rem, 7vw, 6rem);
+	line-height: 0.94;
+	letter-spacing: -0.05em;
+}
+
+.lede {
+	max-width: 58ch;
+	margin: 22px 0 0;
+	font-size: 1.05rem;
+	line-height: 1.75;
+	color: rgba(244, 239, 231, 0.78);
+}
+
+.hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	margin-top: 28px;
+}
+
+.primary-action,
+.controls button {
+	border: 0;
+	border-radius: 999px;
+	padding: 14px 22px;
+	font: inherit;
+	font-weight: 700;
+	color: #16110e;
+	background: linear-gradient(135deg, #f6d6b0 0%, #ffb77e 100%);
+	cursor: pointer;
+	transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+.primary-action:hover,
+.controls button:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 12px 28px rgba(255, 183, 126, 0.24);
+}
+
+.primary-action:disabled,
+.controls button:disabled {
+	cursor: not-allowed;
+	opacity: 0.45;
+	transform: none;
+	box-shadow: none;
+}
+
+.stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	color: rgba(244, 239, 231, 0.72);
+}
+
+.stats span,
+.tag-list span {
+	display: inline-flex;
+	align-items: center;
+	border-radius: 999px;
+	border: 1px solid rgba(244, 239, 231, 0.1);
+	background: rgba(255, 255, 255, 0.03);
+}
+
+.stats span {
+	padding: 10px 14px;
+}
+
+.feature-panel {
+	border-radius: 32px;
+	padding: 22px;
+}
+
+.featured-quote,
+.skeleton-card,
+.empty-state {
+	min-height: 100%;
+	border-radius: 26px;
+}
+
+.featured-quote {
+	padding: 28px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.quote-mark {
+	margin: 0;
+	font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+	font-size: 5rem;
+	line-height: 0.7;
+	color: rgba(246, 214, 176, 0.55);
+}
+
+.featured-quote blockquote {
+	margin: 14px 0 24px;
+	font-size: clamp(1.25rem, 2vw, 1.65rem);
+	line-height: 1.65;
+	color: #fbf4ec;
+}
+
+.featured-quote footer {
+	display: grid;
+	gap: 8px;
+	color: rgba(244, 239, 231, 0.72);
+}
+
+.featured-quote strong {
+	color: #fff;
+	font-size: 1rem;
+}
+
+.controls {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 22px 0;
+	padding: 18px;
+	border-radius: 24px;
+}
+
+.controls button {
+	min-width: 132px;
+}
+
+.quotes-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.quote-card,
+.empty-state {
+	border-radius: 24px;
+}
+
+.quote-card {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	padding: 24px;
+}
+
+.quote-content {
+	margin: 0;
+	font-size: 1.02rem;
+	line-height: 1.8;
+	color: rgba(244, 239, 231, 0.94);
+}
+
+.quote-footer {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	font-size: 0.92rem;
+	color: rgba(244, 239, 231, 0.7);
+}
+
+.author {
+	font-weight: 700;
+	color: #fff;
+}
+
+.tag-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.tag-list span {
+	padding: 7px 11px;
+	font-size: 0.8rem;
+	color: rgba(244, 239, 231, 0.8);
+}
+
+.skeleton-card {
+	display: grid;
+	gap: 18px;
+	padding: 28px;
+}
+
+.skeleton-line {
+	display: block;
+	height: 14px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.09));
+	background-size: 220% 100%;
+	animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.skeleton-line.short {
+	width: 34%;
+}
+
+.skeleton-line.medium {
+	width: 70%;
+}
+
+.skeleton-line.long {
+	width: 100%;
+}
+
+.error-state,
+.empty-state {
+	padding: 26px;
+	color: rgba(244, 239, 231, 0.84);
+}
+
+.empty-state {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 220px;
+}
+
+@keyframes shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+@media (max-width: 1120px) {
+	.hero,
+	.quotes-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.feature-panel {
+		order: -1;
+	}
+}
+
+@media (max-width: 720px) {
+	.app-shell {
+		padding: 18px;
+	}
+
+	.hero-copy,
+	.feature-panel,
+	.controls {
+		padding: 20px;
+		border-radius: 24px;
+	}
+
+	.hero h1 {
+		max-width: none;
+	}
+
+	.controls {
+		flex-direction: column;
+	}
+
+	.controls button {
+		width: 100%;
+	}
+
+	.quote-footer {
+		flex-direction: column;
+	}
+}
+
